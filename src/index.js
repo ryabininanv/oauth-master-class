@@ -1,5 +1,17 @@
 window.onload = () => {
   document.getElementById("button").onclick = () => {
+    async function fetchYandexData(token) {
+    const response = await fetch("https://login.yandex.ru/info", {
+        headers: { Authorization: "OAuth " + token }
+    });
+    return await response.json();
+}
+
+function authorize(data) {
+    document.getElementById("logs").textContent =
+        "Вы вошли как: " + (data.real_name || data.login);
+}
+
     window.YaAuthSuggest.init(
       {
         client_id: "31edfb605bc84621b15e6875810acaa8",
