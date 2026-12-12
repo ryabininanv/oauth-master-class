@@ -29,8 +29,10 @@ function authorize(data) {
         buttonIcon: "ya",
       }
     )
-      .then(({ handler }) => handler())
-      .then((data) => console.log("Сообщение с токеном", data))
-      .catch((error) => console.log("Обработка ошибки", error));
+      .then(async (data) => {
+    const result = await fetchYandexData(data.access_token);
+    authorize(result);
+    console.log("Сообщение с токеном", data);
+})
   };
 };
